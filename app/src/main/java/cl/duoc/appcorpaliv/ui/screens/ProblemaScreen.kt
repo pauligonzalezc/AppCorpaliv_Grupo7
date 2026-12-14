@@ -42,6 +42,7 @@ import androidx.compose.runtime.currentComposer
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
@@ -82,7 +83,7 @@ fun ProblemaScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(16.dp),
-                colors = CardDefaults.cardColors(containerColor = Purple40)
+                colors = CardDefaults.cardColors(containerColor = Purple40, contentColor = Color.White)
             ) {
                 Column(
                     modifier = Modifier.padding(16.dp)
@@ -119,6 +120,7 @@ fun ProblemaScreen(
                 ) {
                     Text (
                         text = "1",
+                        color = Color.White,
                         //modifier = Modifier.size(32.dp)
                     )
                 }
@@ -156,6 +158,7 @@ fun ProblemaScreen(
                 ) {
                     Text (
                         text = "2",
+                        color = Color.White,
                         //modifier = Modifier.size(32.dp)
                     )
                 }
@@ -193,6 +196,7 @@ fun ProblemaScreen(
                 ) {
                     Text (
                         text = "3",
+                        color = Color.White,
                         //modifier = Modifier.size(32.dp)
                     )
                 }

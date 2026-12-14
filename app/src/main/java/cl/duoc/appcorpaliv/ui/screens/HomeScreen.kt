@@ -192,6 +192,7 @@ fun HomeScreen(
                         Icon(
                             imageVector = Icons.Rounded.WorkOff,
                             contentDescription = null,
+                            tint = Color.White,
                             modifier = Modifier.size(32.dp)
                         )
                     }
@@ -269,6 +270,7 @@ fun HomeScreen(
                         Icon(
                             imageVector = Icons.Rounded.School,
                             contentDescription = null,
+                            tint = Color.White,
                             modifier = Modifier.size(32.dp)
                         )
                     }
@@ -293,6 +295,7 @@ fun HomeScreen(
                             Text(
                                 text = "Educacion",
                                 style = MaterialTheme.typography.labelSmall,
+                                color = Color.White,
                                 maxLines = 1,
                                 modifier = Modifier
                                     .background(Purple40, RoundedCornerShape(12.dp))
@@ -302,6 +305,7 @@ fun HomeScreen(
                             Text(
                                 text = "Comunicacion",
                                 style = MaterialTheme.typography.labelSmall,
+                                color = Color.White,
                                 maxLines = 1,
                                 modifier = Modifier
                                     .background(Purple40, RoundedCornerShape(12.dp))
@@ -311,6 +315,7 @@ fun HomeScreen(
                             Text(
                                 text = "Familias",
                                 style = MaterialTheme.typography.labelSmall,
+                                color = Color.White,
                                 maxLines = 1,
                                 modifier = Modifier
                                     .background(Purple40, RoundedCornerShape(12.dp))
@@ -346,6 +351,7 @@ fun HomeScreen(
                         Icon(
                             imageVector = Icons.Rounded.Work,
                             contentDescription = null,
+                            tint = Color.White,
                             modifier = Modifier.size(32.dp)
                         )
                     }
@@ -370,6 +376,7 @@ fun HomeScreen(
                             Text(
                                 text = "Taller Protegido",
                                 style = MaterialTheme.typography.labelSmall,
+                                color = Color.White,
                                 maxLines = 1,
                                 modifier = Modifier
                                     .background(Purple40, RoundedCornerShape(12.dp))
@@ -379,6 +386,7 @@ fun HomeScreen(
                             Text(
                                 text = "Prácticas",
                                 style = MaterialTheme.typography.labelSmall,
+                                color = Color.White,
                                 maxLines = 1,
                                 modifier = Modifier
                                     .background(Purple40, RoundedCornerShape(12.dp))
@@ -388,6 +396,7 @@ fun HomeScreen(
                             Text(
                                 text = "Empresas",
                                 style = MaterialTheme.typography.labelSmall,
+                                color = Color.White,
                                 maxLines = 1,
                                 modifier = Modifier
                                     .background(Purple40, RoundedCornerShape(12.dp))
@@ -455,6 +464,7 @@ fun HomeScreen(
                         Icon(
                             imageVector = Icons.Rounded.Diversity3,
                             contentDescription = null,
+                            tint = Color.White,
                             modifier = Modifier.size(32.dp)
                         )
                     }

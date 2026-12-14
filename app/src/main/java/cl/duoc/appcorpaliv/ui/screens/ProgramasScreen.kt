@@ -45,6 +45,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -168,6 +169,7 @@ fun ProgramasScreen(
                     Icon(
                         imageVector = Icons.Rounded.Work,
                         contentDescription = null,
+                        tint = Color.White,
                         modifier = Modifier.size(32.dp)
                     )
                 }
@@ -214,6 +216,7 @@ fun ProgramasScreen(
                     Icon(
                         imageVector = Icons.Rounded.Business,
                         contentDescription = null,
+                        tint = Color.White,
                         modifier = Modifier.size(32.dp)
                     )
                 }
