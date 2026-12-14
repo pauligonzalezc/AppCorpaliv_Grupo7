@@ -19,12 +19,23 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        // proyecto académico: en una app real la llave y la contraseña no van en el repositorio
+        create("release") {
+            storeFile = rootProject.file("keystore/llavero_nuevo.jks")
+            storePassword = "corpaliv2026"
+            keyAlias = "corpaliv"
+            keyPassword = "corpaliv2026"
+        }
+    }
+
     buildTypes {
         debug {
             // reporte de cobertura de las pruebas unitarias
             enableUnitTestCoverage = true
         }
         release {
+            signingConfig = signingConfigs.getByName("release")
             optimization {
                 enable = false
             }

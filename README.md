@@ -173,5 +173,14 @@ El APK de publicación se firma con una llave propia (`.jks`), distinta de la ll
 |---|---|
 | APK firmado | [`app/release/app-release.apk`](app/release/app-release.apk) |
 | Llave de firma (`.jks`) | [`keystore/llavero_nuevo.jks`](keystore/llavero_nuevo.jks), alias `corpaliv` |
+| Configuración de firma | `signingConfigs` en [`app/build.gradle.kts`](app/build.gradle.kts) |
 
-La contraseña de la llave no se incluye en el repositorio.
+Contraseña de la llave: `corpaliv2026`. Se incluye solo porque es un proyecto académico; en una app real la llave y la contraseña no se suben al repositorio.
+
+Para generar el APK firmado:
+
+```bash
+./gradlew assembleRelease
+```
+
+Queda en `app/build/outputs/apk/release/app-release.apk`.
