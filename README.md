@@ -169,3 +169,9 @@ Usa H2 en memoria, así que no necesita MySQL. El reporte de cobertura (JaCoCo) 
 
 El APK de publicación se firma con una llave propia (`.jks`), distinta de la llave de pruebas que Android Studio usa en debug.
 
+| Archivo | Ubicación |
+|---|---|
+| APK firmado | [`app/release/app-release.apk`](app/release/app-release.apk) |
+| Llave de firma (`.jks`) | [`keystore/llavero_nuevo.jks`](keystore/llavero_nuevo.jks), alias `corpaliv` |
+
+La contraseña de la llave no se incluye en el repositorio.
