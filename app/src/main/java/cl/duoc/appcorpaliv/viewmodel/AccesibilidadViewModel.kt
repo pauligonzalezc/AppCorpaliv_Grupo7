@@ -5,6 +5,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import cl.duoc.appcorpaliv.data.local.AccesibilidadDataStore
 import cl.duoc.appcorpaliv.model.AccesibilidadUiState
+import cl.duoc.appcorpaliv.model.ModoTema
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -26,7 +27,9 @@ class AccesibilidadViewModel(application: Application) : AndroidViewModel(applic
     fun cargarPreferencias() {
         viewModelScope.launch {
             _estado.value = AccesibilidadUiState(
-                tamanoTexto = accesibilidadDataStore.obtenerTamanoTexto().first() ?: 1f
+                tamanoTexto = accesibilidadDataStore.obtenerTamanoTexto().first() ?: 1f,
+                modoTema = accesibilidadDataStore.obtenerModoTema().first(),
+                cargado = true
             )
         }
     }
@@ -35,9 +38,14 @@ class AccesibilidadViewModel(application: Application) : AndroidViewModel(applic
         _estado.update { it.copy(tamanoTexto = valor) }
     }
 
+    fun onModoTemaChange(modoTema: ModoTema) {
+        _estado.update { it.copy(modoTema = modoTema) }
+    }
+
     fun guardarPreferencias() {
         viewModelScope.launch {
             accesibilidadDataStore.guardarTamanoTexto(_estado.value.tamanoTexto)
+            accesibilidadDataStore.guardarModoTema(_estado.value.modoTema)
 
             _estado.update { it.copy(mostrarMensaje = true) }
 

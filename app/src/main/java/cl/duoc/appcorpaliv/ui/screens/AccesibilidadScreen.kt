@@ -21,6 +21,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -33,6 +36,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
+import cl.duoc.appcorpaliv.model.ModoTema
 import cl.duoc.appcorpaliv.viewmodel.AccesibilidadViewModel
 import cl.duoc.appcorpaliv.viewmodel.MainViewModel
 
@@ -116,6 +120,30 @@ fun AccesibilidadScreen(
                                 .padding(horizontal = 12.dp)
                         )
                         Text(text = "A", fontSize = 22.sp)
+                    }
+                }
+            }
+
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)
+            ) {
+                Column(
+                    modifier = Modifier.padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text(text = "Apariencia", style = MaterialTheme.typography.titleSmall)
+                    SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+                        ModoTema.entries.forEachIndexed { indice, modo ->
+                            SegmentedButton(
+                                selected = estado.modoTema == modo,
+                                onClick = { accesibilidadViewModel.onModoTemaChange(modo) },
+                                shape = SegmentedButtonDefaults.itemShape(index = indice, count = ModoTema.entries.size),
+                                icon = {}
+                            ) {
+                                Text(text = modo.texto, maxLines = 1)
+                            }
+                        }
                     }
                 }
             }

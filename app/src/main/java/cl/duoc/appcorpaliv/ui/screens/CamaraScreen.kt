@@ -5,6 +5,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.provider.Settings
+import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.camera.core.CameraSelector
@@ -54,6 +55,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
+import androidx.core.view.WindowCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
@@ -133,6 +135,15 @@ private fun VistaCamara(
     DisposableEffect(lifecycleOwner) {
         controlador.bindToLifecycle(lifecycleOwner)
         onDispose { controlador.unbind() }
+    }
+
+    // sobre la cámara los íconos del sistema van en blanco, al salir vuelven a como estaban
+    val activity = LocalActivity.current
+    DisposableEffect(activity) {
+        val barras = activity?.window?.let { WindowCompat.getInsetsController(it, it.decorView) }
+        val estadoAnterior = barras?.isAppearanceLightStatusBars ?: false
+        barras?.isAppearanceLightStatusBars = false
+        onDispose { barras?.isAppearanceLightStatusBars = estadoAnterior }
     }
 
     Box(modifier = Modifier.fillMaxSize()) {

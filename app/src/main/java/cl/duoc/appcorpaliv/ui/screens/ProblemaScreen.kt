@@ -1,5 +1,6 @@
 package cl.duoc.appcorpaliv.ui.screens
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -40,12 +41,16 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.currentComposer
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
+import cl.duoc.appcorpaliv.R
 import cl.duoc.appcorpaliv.navigation.Screen
 import cl.duoc.appcorpaliv.ui.theme.Purple40
 import cl.duoc.appcorpaliv.viewmodel.MainViewModel
@@ -78,22 +83,21 @@ fun ProblemaScreen(
             //horizontalAlignment = Alignment.CenterHorizontally
         ) {
 
-            // Video
+            // Imagen
             Card(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(16.dp),
-                colors = CardDefaults.cardColors(containerColor = Purple40, contentColor = Color.White)
+                    .padding(16.dp)
             ) {
-                Column(
-                    modifier = Modifier.padding(16.dp)
-                ) {
-                    Spacer(modifier = Modifier.height(64.dp))
-                    Text(
-                        text = "Video",
-                        style = MaterialTheme.typography.bodyMedium
-                    )
-                }
+                Image(
+                    painter = painterResource(id = R.drawable.problema),
+                    contentDescription = "Educadora y estudiante en una actividad de la Escuela Jan Van Dijk",
+                    contentScale = ContentScale.Crop,
+                    alignment = BiasAlignment(0f, -0.6f), // encuadra las caras
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(220.dp)
+                )
             }
 
             // Titulo

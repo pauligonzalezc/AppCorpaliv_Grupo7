@@ -25,7 +25,7 @@ El proyecto tiene dos partes:
 - **Colabora:** formularios de donación, voluntariado y contacto, con validaciones por campo. En voluntariado se puede adjuntar una foto tomada con la cámara de la app (CameraX) o un archivo (imagen o PDF).
 - **Acceso equipo:** inicio de sesión para el equipo de vinculación.
 - **Registros:** lista de los registros recibidos desde el microservicio, con pestañas por estado (Nuevos, Contactados, Cerrados). En el detalle de cada registro se ve el adjunto y, desde el menú de opciones, se cambia el estado (con confirmación) o se elimina.
-- **Accesibilidad:** tamaño de texto ajustable para toda la app.
+- **Accesibilidad:** tamaño de texto ajustable y modo claro, oscuro o según el sistema para toda la app.
 
 ## Tecnologías
 

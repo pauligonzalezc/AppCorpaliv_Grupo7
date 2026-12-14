@@ -6,6 +6,7 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -50,6 +51,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -72,12 +74,14 @@ fun HomeScreen(
     viewModel : MainViewModel = viewModel()
 ) {
 
+    val temaOscuro = MaterialTheme.colorScheme.surface.luminance() < 0.5f
+
     Scaffold(
         topBar = {
             TopAppBar(
                 title = {
                     Image(
-                        painter = painterResource(id = R.drawable.logo),
+                        painter = painterResource(id = if (temaOscuro) R.drawable.logo_oscuro else R.drawable.logo),
                         contentDescription = "Corpaliv",
                         modifier = Modifier
                             .padding(start = 12.dp)
@@ -512,7 +516,7 @@ fun HomeScreen(
                     Icon(
                         imageVector = Icons.Rounded.Favorite,
                         contentDescription = "Donar",
-                        //modifier = Modifier.size(ButtonDefaults.IconSize)
+                        modifier = Modifier.size(ButtonDefaults.IconSize)
                     )
                     Spacer(Modifier.size(ButtonDefaults.IconSpacing))
                     Text(text = "Donar")
@@ -520,15 +524,16 @@ fun HomeScreen(
 
                 Button(
                     onClick = {viewModel.navigateTo(Screen.Voluntariado)},
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(1f),
+                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp)
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.Handshake,
                         contentDescription = "Voluntariado",
-                        //modifier = Modifier.size(ButtonDefaults.IconSize)
+                        modifier = Modifier.size(ButtonDefaults.IconSize)
                     )
                     Spacer(Modifier.size(ButtonDefaults.IconSpacing))
-                    Text(text = "Voluntariado")
+                    Text(text = "Voluntariado", maxLines = 1)
                 }
             }
         }
